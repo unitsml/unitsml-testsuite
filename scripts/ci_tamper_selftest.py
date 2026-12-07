@@ -22,6 +22,7 @@ CHECKS = [
     (["scripts/ruby_typed_quantity_accuracy.py", "check"], "corpora/features/ruby-typed-quantity-accuracy/v1/vectors.json"),
     (["scripts/unitsdb_schema_roundtrip.py", "check"], "corpora/features/unitsdb-schema-roundtrip/v1/vectors.json"),
     (["scripts/ruby_explicit_kind_power.py", "check"], "corpora/features/ruby-explicit-kind-power/v1/vectors.json"),
+    (["scripts/renders.py", "check"], "corpora/renders/v2/expected-renders.json"),
 ]
 
 

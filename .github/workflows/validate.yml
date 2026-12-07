@@ -41,6 +41,8 @@ jobs:
         run: python -I scripts/unitsdb_schema_roundtrip.py check
       - name: Ruby explicit power kind generation
         run: python -I scripts/ruby_explicit_kind_power.py check
+      - name: Render corpus generation (all formats, unitsml-ts#2)
+        run: python -I scripts/renders.py check
       - name: Frozen corpora are append-only
         if: github.event_name == 'pull_request'
         run: python -I scripts/check_append_only.py "origin/${{ github.base_ref }}"

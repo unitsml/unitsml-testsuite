@@ -17,6 +17,20 @@ conversion corpora replayed by every unitsml runtime (Ruby, TypeScript).
   tags collapsed, attribute quoting unified — mirroring the upstream
   conv specs' `be_xml_equivalent_to` contract.
 
+Generation 2 (`v2/`, unitsml-ts#2) freezes the remaining renders for the
+same 89 inputs, captured at **unitsml-ruby 8638625** (0.6.14) by
+`archive/capture-renders.rb` in two byte-equal runs:
+
+* `v2/expected-renders.json` — every render row additionally carries
+  `mathml`, `latex`, `html` and `unicode`; `norm_text`, `asciimath` and
+  `xml` are carried over from generation 1 and asserted row-equal by
+  `scripts/renders.py check`.
+* `mathml` comparison is **semantic** like `xml`: unitsml-ts serializes
+  the same document through the plurimath mml model stack, which writes
+  character data where unitsml-ruby preserves the dataset's entity
+  references (`&#xb5;` vs `µ`) and unifies attribute quoting.
+* `latex`, `html` and `unicode` compare as exact strings.
+
 == corpora/conversions
 
 25 conversion vectors from unitsml-ruby#92 (`Conversions` execution,
