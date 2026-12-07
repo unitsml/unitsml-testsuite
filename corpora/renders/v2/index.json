@@ -1,0 +1,31 @@
+{
+ "schema": "unitsml-testsuite-renders-index/2",
+ "issue": "https://github.com/unitsml/unitsml-ts/issues/2",
+ "producer": {
+  "script": "archive/capture-renders.rb",
+  "unitsml_ruby_head": "8638625",
+  "runs": [
+   "archive/renders-08638625-run-a.jsonl",
+   "archive/renders-08638625-run-b.jsonl"
+  ],
+  "runs_byte_equal": true
+ },
+ "counts": {
+  "cases": 89,
+  "render": 87,
+  "ruby_error": 2
+ },
+ "comparison": {
+  "mathml": "semantic: entities decoded, whitespace between tags collapsed, attribute quoting unified (unitsml-ruby replays through canon be_xml_equivalent_to; TypeScript decodes and normalizes whitespace/quoting)",
+  "latex_html_unicode": "exact string equality",
+  "asciimath_xml": "frozen in generation 1 and asserted row-equal here"
+ },
+ "archive_seals": {
+  "archive/capture-renders.rb": "sha256:b2534386a8b758932fc7bcdc83377c08ab5c416c145844b16f3be7fbc8c5dbf2",
+  "archive/renders-08638625-run-a.jsonl": "sha256:9a5b54591fc5a9910f47d9d065bd31847437b212a581d851d7a7612ace5532dc",
+  "archive/renders-08638625-run-b.jsonl": "sha256:9a5b54591fc5a9910f47d9d065bd31847437b212a581d851d7a7612ace5532dc"
+ },
+ "files": {
+  "expected-renders.json": "sha256:7215b805b62aeafa190209681edd503b86ca8178d0491b342ff4d4f433c28611"
+ }
+}
