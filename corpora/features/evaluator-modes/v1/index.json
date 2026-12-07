@@ -1,0 +1,44 @@
+{
+ "schema": "unitsml-testsuite-evaluator-modes-index/1",
+ "issue": "https://github.com/plurimath/plurimath/issues/543",
+ "producer": {
+  "script": "archive/capture-evaluator-modes.rb",
+  "plurimath_head": "df19db709edde083658f0ea979c297c12fa752fa",
+  "runs": [
+   "archive/evaluator-modes-df19db7-run-a.jsonl",
+   "archive/evaluator-modes-df19db7-run-b.jsonl"
+  ],
+  "runs_byte_equal": true
+ },
+ "counts": {
+  "cases": 13,
+  "families": [
+   "accuracy_classes",
+   "approximate_crossing",
+   "decimal_places",
+   "exact",
+   "strict_deferral",
+   "strict_residual",
+   "typed_refusal"
+  ]
+ },
+ "comparison": {
+  "values": "exact equality of the wire-encoded leaves (rational, decimal, binary64); binary64 values compare by their IEEE 754 bits",
+  "boundaries": "in order: operation, operands, operand_accuracy, action and result",
+  "residual_tree": "AsciiMath text equality",
+  "refusals": "error_class equality (message informative only)"
+ },
+ "archive_seals": {
+  "archive/capture-evaluator-modes.rb": "sha256:2c48a4c0cb0d7e7afdb5449c649a494c6e5dd7b8743798f0cf4a25d7695872c7",
+  "archive/evaluator-modes-df19db7-run-a.jsonl": "sha256:6edf1ed2f290bfc14fa4778ca8daa93887a4014b1755d96f8ae767f8952a0ac6",
+  "archive/evaluator-modes-df19db7-run-b.jsonl": "sha256:6edf1ed2f290bfc14fa4778ca8daa93887a4014b1755d96f8ae767f8952a0ac6"
+ },
+ "files": {
+  "vectors.json": "sha256:3407892c7e6f4b6208008124ffb84429ca60517066800d90ca6fc0c5568b0224"
+ },
+ "limitations": [
+  "guard_digits values depend on BigMath and are checked with tolerance in plurimath's own accuracy spec, not frozen here",
+  "the approximate-mode values are binary64 and therefore platform-independent as bits; no decimal rendering is pinned",
+  "the rows exercise Formula#evaluate; unitsml's quantity evaluator is covered by its own corpora"
+ ]
+}

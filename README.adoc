@@ -241,3 +241,28 @@ the target unit's primary kind, is an open policy question for the data owner
 and is not covered here.
 
 Check: `python scripts/ruby_explicit_kind_power.py check`.
+
+
+=== Evaluator mode vectors (`corpora/features/evaluator-modes/v1`)
+
+13 rows for the accuracy-contract modes (plurimath#543), produced by
+`archive/capture-evaluator-modes.rb` on plurimath
+`df19db709edde083658f0ea979c297c12fa752fa` in two separate processes; the two
+payloads are byte-equal. Each row carries a formula, its bindings, the mode
+(`approximate` or `strict`) and the declared outcome (`ok`, `deferred` or
+`raised`), with the value and its accuracy, the ordered boundary records
+(operation, operands, operand accuracy, action, result), the unevaluated
+subtrees and the strict-mode residual tree as AsciiMath text. Numbers are
+wire-encoded: rationals as numerator/denominator strings, binary64 values as
+their IEEE 754 bits, limited decimals as exact decimal text.
+
+Coverage: exact evaluation in both modes, decimal-place alignment, the
+approximate crossings of `1/3` and of decimal literals, strict deferral of
+`sine` and of an irrational root, partial folding of exact operands into the
+residual tree, limited-float and exact-decimals bindings, and one typed
+refusal. Guard-digit values depend on BigMath and stay with plurimath's own
+tolerance-checked specs.
+
+Check: `python -I scripts/evaluator_modes.py check` (re-verifies the seals,
+the two-run byte equality, and rebuilds `vectors.json`, requiring byte
+equality).

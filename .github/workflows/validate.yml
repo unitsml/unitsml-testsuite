@@ -31,6 +31,8 @@ jobs:
         run: python -I scripts/evaluator_reference_vectors.py check
       - name: Ruby feature additions generation
         run: python -I scripts/ruby_feature_additions.py check
+      - name: Evaluator mode vectors (rederived byte-equal, provenance)
+        run: python -I scripts/evaluator_modes.py check
       - name: Ruby UnitsML features generation
         run: python -I scripts/ruby_unitsml_features.py check
       - name: Ruby typed quantity accuracy generation
