@@ -8,7 +8,8 @@
    "archive/renders-run-a.jsonl",
    "archive/renders-run-b.jsonl"
   ],
-  "runs_byte_equal": true
+  "runs_byte_equal": true,
+  "inputs": "archive/inputs.txt"
  },
  "counts": {
   "cases": 93,
@@ -17,8 +18,9 @@
  },
  "comparison": {},
  "archive_seals": {
-  "archive/capture-renders.rb": "sha256:b2534386a8b758932fc7bcdc83377c08ab5c416c145844b16f3be7fbc8c5dbf2",
+  "archive/capture-renders.rb": "sha256:962f90da9de6d64d60d1c4045169adf5f45a4102b49f05feb7680cf8b6be2d7f",
   "archive/renders-run-a.jsonl": "sha256:5871725107388fb7c57b304e9721ed5591d6d43f8b84713fd927a301aa89a72d",
-  "archive/renders-run-b.jsonl": "sha256:5871725107388fb7c57b304e9721ed5591d6d43f8b84713fd927a301aa89a72d"
+  "archive/renders-run-b.jsonl": "sha256:5871725107388fb7c57b304e9721ed5591d6d43f8b84713fd927a301aa89a72d",
+  "archive/inputs.txt": "sha256:5d9d5867d14a032a3e15febede0ca0dac176c32ef6880d42290daf2723278fe2"
  }
 }

@@ -11,7 +11,7 @@
 require "json"
 require "unitsml"
 
-inputs = File.readlines(File.join(__dir__, "..", "..", "inputs.txt"), encoding: "utf-8")
+inputs = File.readlines(File.join(__dir__, "..", "inputs.txt"), encoding: "utf-8")
   .map(&:strip)
   .reject { |line| line.empty? || line.start_with?("#") }
 
