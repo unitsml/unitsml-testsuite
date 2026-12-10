@@ -1,0 +1,24 @@
+{
+ "schema": "unitsml-testsuite-renders-index/2",
+ "issue": "https://github.com/unitsml/unitsml-ts/issues/2",
+ "producer": {
+  "script": "archive/capture-renders.rb",
+  "unitsml_ruby_head": "adbb61bad57c4b196fc4a1e818d6512a5bb99ab3",
+  "runs": [
+   "archive/renders-run-a.jsonl",
+   "archive/renders-run-b.jsonl"
+  ],
+  "runs_byte_equal": true
+ },
+ "counts": {
+  "cases": 93,
+  "render": 91,
+  "ruby_error": 2
+ },
+ "comparison": {},
+ "archive_seals": {
+  "archive/capture-renders.rb": "sha256:b2534386a8b758932fc7bcdc83377c08ab5c416c145844b16f3be7fbc8c5dbf2",
+  "archive/renders-run-a.jsonl": "sha256:5871725107388fb7c57b304e9721ed5591d6d43f8b84713fd927a301aa89a72d",
+  "archive/renders-run-b.jsonl": "sha256:5871725107388fb7c57b304e9721ed5591d6d43f8b84713fd927a301aa89a72d"
+ }
+}
