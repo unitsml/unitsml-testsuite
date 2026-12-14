@@ -29,6 +29,8 @@ jobs:
           repository: unitsml/unitsml-ruby
           ref: ${{ inputs.unitsml_ruby_ref || 'main' }}
           path: unitsml-ruby
+          # The ref is caller-supplied: the runner carries no credential.
+          persist-credentials: false
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: ruby
@@ -53,6 +55,7 @@ jobs:
           repository: unitsml/unitsml-ts
           ref: ${{ inputs.unitsml_ts_ref || 'main' }}
           path: unitsml-ts
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
