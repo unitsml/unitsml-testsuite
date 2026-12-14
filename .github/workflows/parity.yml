@@ -1,0 +1,85 @@
+name: parity
+
+# Differential parity: the Ruby and TypeScript runtimes replay this
+# repository's render corpus and their records must be identical. A
+# corpus change re-proves parity against both default branches; the
+# weekly schedule catches drift the corpus pin does not.
+on:
+  workflow_dispatch:
+    inputs:
+      unitsml_ruby_ref:
+        description: "unitsml/unitsml-ruby ref to replay with"
+        default: main
+      unitsml_ts_ref:
+        description: "unitsml/unitsml-ts ref to replay with"
+        default: main
+  schedule:
+    - cron: "0 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  ruby:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: unitsml/unitsml-ruby
+          ref: ${{ inputs.unitsml_ruby_ref || 'main' }}
+          path: unitsml-ruby
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ruby
+          bundler-cache: true
+          working-directory: unitsml-ruby
+      - run: |
+          bundle exec ruby scripts/parity_replay.rb "$GITHUB_WORKSPACE/parity-ruby.json"
+        working-directory: unitsml-ruby
+        env:
+          CORPUS_DIR: ${{ github.workspace }}/corpora/renders
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parity-ruby
+          path: parity-ruby.json
+
+  typescript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: unitsml/unitsml-ts
+          ref: ${{ inputs.unitsml_ts_ref || 'main' }}
+          path: unitsml-ts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm install --no-audit --no-fund
+        working-directory: unitsml-ts
+      - run: npm run build
+        working-directory: unitsml-ts
+      - run: node scripts/parity-replay.ts "$GITHUB_WORKSPACE/parity-ts.json"
+        working-directory: unitsml-ts
+        env:
+          CORPUS_DIR: ${{ github.workspace }}/corpora/renders
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parity-ts
+          path: parity-ts.json
+
+  compare:
+    needs: [ruby, typescript]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: parity-*
+          merge-multiple: true
+          path: out
+      - run: python -I scripts/parity_compare.py out/parity-ruby.json out/parity-ts.json

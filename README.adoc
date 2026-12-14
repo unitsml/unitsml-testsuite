@@ -125,6 +125,27 @@ rspec spec/unitsml/conversion_corpus_spec.rb` (unitsml-ruby) and
 `CONVERSION_CORPUS_DIR=… npm run replay:conversions` (unitsml-ts), the
 same checkouts enforced by CI.
 
+=== Differential parity (Ruby vs TypeScript)
+
+Each replay above compares a runtime against the frozen corpus. The
+parity workflow compares the runtimes against each other, so a drift
+both make away from the frozen text still surfaces. Both emit a
+per-case record over `corpora/renders` — every render reduced by one
+shared normalizer (entities decoded, whitespace between tags collapsed,
+attribute quoting unified):
+
+* `CORPUS_DIR=… bundle exec ruby scripts/parity_replay.rb out.json`
+  (unitsml-ruby),
+* `CORPUS_DIR=… node scripts/parity-replay.ts out.json` (unitsml-ts).
+
+`python -I scripts/parity_compare.py ruby.json typescript.json` fails
+on a status that differs, a render present on one side only, or a
+render that differs; the wording of an error is not compared, only that
+both threw. `.github/workflows/parity.yml` runs both records against
+this repository's corpus — on a dispatch with either runtime's ref, and
+weekly against both default branches to catch drift between corpus
+releases.
+
 
 === Host-evaluator vectors (`corpora/features/host-evaluator/v1`)
 
