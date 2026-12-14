@@ -132,7 +132,8 @@ parity workflow compares the runtimes against each other, so a drift
 both make away from the frozen text still surfaces. Both emit a
 per-case record over `corpora/renders` — every render reduced by one
 shared normalizer (entities decoded, whitespace between tags collapsed,
-attribute quoting unified):
+attribute quoting unified, a declared predefined `xml` prefix dropped —
+one runtime emits `xmlns:xml` on an element where the other does not):
 
 * `CORPUS_DIR=… bundle exec ruby scripts/parity_replay.rb out.json`
   (unitsml-ruby),
