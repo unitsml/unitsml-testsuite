@@ -5,7 +5,9 @@ Compares the per-case parity records that unitsml-ruby and unitsml-ts
 emit over this repository's render corpus (scripts/parity_replay.rb and
 scripts/parity-replay.ts in the runtimes). Both records come from the
 same corpus, so every case must carry the same status and the same
-renders after each runtime applied its copy of the shared normalizer:
+renders after each runtime applied its copy of the shared normalizer
+(a declared predefined xml prefix is dropped; entities decoded,
+whitespace collapsed, quoting unified):
 
     python -I scripts/parity_compare.py ruby.json typescript.json
 
