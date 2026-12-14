@@ -13,6 +13,8 @@ on:
       unitsml_ts_ref:
         description: "unitsml/unitsml-ts ref to replay with"
         default: main
+  push:
+    branches: [main, parity/differential-ci]
   schedule:
     - cron: "0 6 * * 1"
 
@@ -27,7 +29,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: unitsml/unitsml-ruby
-          ref: ${{ inputs.unitsml_ruby_ref || 'main' }}
+          ref: ${{ inputs.unitsml_ruby_ref || (github.event_name == 'push' && github.ref_name == 'parity/differential-ci' && 'parity/replay-record') || 'main' }}
           path: unitsml-ruby
       - uses: ruby/setup-ruby@v1
         with:
@@ -51,7 +53,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: unitsml/unitsml-ts
-          ref: ${{ inputs.unitsml_ts_ref || 'main' }}
+          ref: ${{ inputs.unitsml_ts_ref || (github.event_name == 'push' && github.ref_name == 'parity/differential-ci' && 'parity/replay-record') || 'main' }}
           path: unitsml-ts
       - uses: actions/setup-node@v4
         with:
