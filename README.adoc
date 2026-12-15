@@ -143,9 +143,10 @@ one runtime emits `xmlns:xml` on an element where the other does not):
 on a status that differs, a render present on one side only, or a
 render that differs; the wording of an error is not compared, only that
 both threw. `.github/workflows/parity.yml` runs both records against
-this repository's corpus — on a dispatch with either runtime's ref, and
-weekly against both default branches to catch drift between corpus
-releases.
+this repository's corpus on dispatch and weekly against both runtimes'
+default branches to catch drift between corpus releases (no
+caller-supplied refs: a dispatch input reaching a checkout would let
+arbitrary code run in the default branch's cache scope).
 
 
 === Host-evaluator vectors (`corpora/features/host-evaluator/v1`)
