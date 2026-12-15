@@ -31,6 +31,17 @@ same 89 inputs, captured at **unitsml-ruby 8638625** (0.6.14) by
   references (`&#xb5;` vs `µ`) and unifies attribute quoting.
 * `latex`, `html` and `unicode` compare as exact strings.
 
+Generation 3 (`v3/`) adds the four `value:` inputs of plurimath#644 slice
+1 (the SI Brochure number-unit spacing law), captured two-run byte-equal
+at unitsml-ruby adbb61b.
+
+Generation 4 (`v4/`) corrects one row of generation 3: the
+`unitsml(rad)` XML dimension id is `NISTd9` (plane angle), the dimension
+of the unit's primary quantity, which the data marks with `primary: true`
+(unitsml-ruby b916f26); generation 3 carried the frozen generation-1
+value `NISTd98` (phase), the first quantity reference. Every other row is
+identical to generation 3.
+
 == corpora/conversions
 
 25 conversion vectors from unitsml-ruby#92 (`Conversions` execution,
