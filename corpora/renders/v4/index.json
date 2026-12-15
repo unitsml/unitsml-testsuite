@@ -1,0 +1,16 @@
+{
+ "schema": "unitsml-testsuite-renders-index/2",
+ "issue": "https://github.com/unitsml/unitsml-ts/issues/2",
+ "producer": {
+  "derivation": "v3 with the unitsml(rad) primary-quantity dimension correction",
+  "base": "corpora/renders/v3/expected-renders.json"
+ },
+ "counts": {
+  "cases": 93,
+  "render": 91,
+  "ruby_error": 2
+ },
+ "files": {
+  "expected-renders.json": "sha256:666cf0cc208fe2e1415c0a5449386a51bc82404e4f7f5974621d5d71d6a427f4"
+ }
+}
