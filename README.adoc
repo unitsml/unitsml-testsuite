@@ -42,6 +42,11 @@ of the unit's primary quantity, which the data marks with `primary: true`
 value `NISTd98` (phase), the first quantity reference. Every other row is
 identical to generation 3.
 
+Generation 5 (`v5/`) removes the `unitsml(degK)` case of generation 4:
+unitsdb v2.2.6 removes the obsolete `degK`/`°K` symbol (abolished by the
+13th CGPM in 1967), so the input no longer parses. Every remaining row is
+identical to generation 4.
+
 == corpora/conversions
 
 25 conversion vectors from unitsml-ruby#92 (`Conversions` execution,
