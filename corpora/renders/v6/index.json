@@ -1,0 +1,16 @@
+{
+ "schema": "unitsml-testsuite-renders-index/2",
+ "issue": "https://github.com/unitsml/unitsml-ts/issues/2",
+ "producer": {
+  "derivation": "v4 with the unitsml(degK) case restored after the unitsdb v2.2.7 compatibility correction",
+  "base": "corpora/renders/v4/expected-renders.json"
+ },
+ "counts": {
+  "cases": 93,
+  "render": 91,
+  "ruby_error": 2
+ },
+ "files": {
+  "expected-renders.json": "sha256:2575d8948940df7fced7dbb1363d41c756efda32af3b394496e6f0f7b1b76524"
+ }
+}
