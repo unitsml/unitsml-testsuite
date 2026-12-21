@@ -47,6 +47,11 @@ unitsdb v2.2.6 removes the obsolete `degK`/`°K` symbol (abolished by the
 13th CGPM in 1967), so the input no longer parses. Every remaining row is
 identical to generation 4.
 
+Generation 6 (`v6/`) restores the generation 4 rows, including the
+`unitsml(degK)` case. Unitsdb v2.2.7 reinstated `degK` as a compatibility
+symbol on `kelvin` and `kelvin_1967` alongside `K`, so `unitsml(degK)` is a
+valid unit token again. Every row is identical to generation 4.
+
 == corpora/conversions
 
 25 conversion vectors from unitsml-ruby#92 (`Conversions` execution,
