@@ -52,6 +52,13 @@ Generation 6 (`v6/`) restores the generation 4 rows, including the
 symbol on `kelvin` and `kelvin_1967` alongside `K`, so `unitsml(degK)` is a
 valid unit token again. Every row is identical to generation 4.
 
+Generation 7 (`v7/`) derives from generation 6 with the LaTeX column
+recomputed by unitsml-ruby#177: multiplied units are separated with
+`\cdot ` (space-delimited) and each unit's signed exponent is kept,
+mirroring the MathML operator, instead of joining every unit with `/`.
+49 of the 91 `render` rows change their `latex` string; every other row
+and column is identical to generation 6.
+
 == corpora/conversions
 
 25 conversion vectors from unitsml-ruby#92 (`Conversions` execution,

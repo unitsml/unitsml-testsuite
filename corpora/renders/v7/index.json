@@ -1,0 +1,16 @@
+{
+ "schema": "unitsml-testsuite-renders-index/2",
+ "issue": "https://github.com/unitsml/unitsml-ts/issues/2",
+ "producer": {
+  "derivation": "v6 with the LaTeX unit separator rendered as the math operator (\\cdot) and the signed exponents kept, instead of joining every unit with \"/\" (unitsml-ruby#177)",
+  "base": "corpora/renders/v6/expected-renders.json"
+ },
+ "counts": {
+  "cases": 93,
+  "render": 91,
+  "ruby_error": 2
+ },
+ "files": {
+  "expected-renders.json": "sha256:181fce5a4f6926aaaed96185c5ae4bc0380f2081f7871ea8e2fd552577447161"
+ }
+}
