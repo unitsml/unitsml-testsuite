@@ -1,0 +1,445 @@
+{
+  "schema": 1,
+  "description": "Generation 2 of the frozen UnitsML conversion vectors: generation 1 (../expected-conversions.json, frozen from unitsml-ruby#92) unchanged, plus cross-dimension equivalency conversions (unitsml-ruby#182, unitsml-ts#51): a convert or error case may carry an equivalence (spectral, mass_energy, temperature_energy) that the replay passes to the conversion; an error case may also name other_value/other_unit_expression to convert a difference. Replay: unitsml-ruby spec/unitsml/conversion_corpus_spec.rb (CONVERSION_CORPUS_DIR); unitsml-ts npm run replay:conversions. Numeric values are exact decimal or n/d strings parsed as Rationals.",
+  "cases": [
+    {
+      "kind": "convert",
+      "id": "degc-to-k-canonical",
+      "value": "20",
+      "unit_expression": "degC",
+      "target": "K",
+      "expected": "293.15"
+    },
+    {
+      "kind": "convert",
+      "id": "degc-zero-to-k",
+      "value": "0",
+      "unit_expression": "degC",
+      "target": "K",
+      "expected": "273.15"
+    },
+    {
+      "kind": "convert",
+      "id": "k-to-degc-inverse",
+      "value": "293.15",
+      "unit_expression": "K",
+      "target": "degC",
+      "expected": "20"
+    },
+    {
+      "kind": "convert",
+      "id": "degc-to-k-definition",
+      "value": "20",
+      "unit_expression": "degC",
+      "target": "K",
+      "definitions": [
+        {
+          "key": "K",
+          "xml": "<Float64ConversionFrom xml:id=\"K_from_degC\" initialUnit=\"#NISTu23\" finalAddend=\"273.15\" exact=\"true\"/>"
+        }
+      ],
+      "expected": "293.15"
+    },
+    {
+      "kind": "convert",
+      "id": "degc-to-degf-canonical",
+      "value": "20",
+      "unit_expression": "degC",
+      "target": "degF",
+      "expected": "68"
+    },
+    {
+      "kind": "convert",
+      "id": "degc-to-degf-definition",
+      "value": "20",
+      "unit_expression": "degC",
+      "target": "degF",
+      "definitions": [
+        {
+          "key": "degF",
+          "xml": "<Float64ConversionFrom xml:id=\"degF_from_K\" initialUnit=\"#NISTu5\" initialAddend=\"-273.15\" multiplicand=\"9\" divisor=\"5\" finalAddend=\"32\" exact=\"true\"/>"
+        }
+      ],
+      "expected": "68"
+    },
+    {
+      "kind": "convert",
+      "id": "degc-100-to-degf-definition",
+      "value": "100",
+      "unit_expression": "degC",
+      "target": "degF",
+      "definitions": [
+        {
+          "key": "degF",
+          "xml": "<Float64ConversionFrom xml:id=\"degF_from_K\" initialUnit=\"#NISTu5\" initialAddend=\"-273.15\" multiplicand=\"9\" divisor=\"5\" finalAddend=\"32\" exact=\"true\"/>"
+        }
+      ],
+      "expected": "212"
+    },
+    {
+      "kind": "convert",
+      "id": "degf-32-to-k",
+      "value": "32",
+      "unit_expression": "degF",
+      "target": "K",
+      "expected": "273.15"
+    },
+    {
+      "kind": "convert",
+      "id": "degf-212-to-k",
+      "value": "212",
+      "unit_expression": "degF",
+      "target": "K",
+      "expected": "373.15"
+    },
+    {
+      "kind": "convert",
+      "id": "km2-to-m2-prefix-power",
+      "value": "1",
+      "unit_expression": "km^2",
+      "target": "m^2",
+      "expected": "1000000"
+    },
+    {
+      "kind": "convert",
+      "id": "km-to-m-prefix",
+      "value": "5",
+      "unit_expression": "km",
+      "target": "m",
+      "expected": "5000"
+    },
+    {
+      "kind": "difference",
+      "id": "diff-degc-to-k-skips-addends",
+      "value": "20",
+      "unit_expression": "degC",
+      "other_value": "15",
+      "other_unit_expression": "degC",
+      "target": "K",
+      "expected": "5"
+    },
+    {
+      "kind": "difference",
+      "id": "diff-degc-to-k-definition",
+      "value": "20",
+      "unit_expression": "degC",
+      "other_value": "15",
+      "other_unit_expression": "degC",
+      "target": "K",
+      "definitions": [
+        {
+          "key": "K",
+          "xml": "<Float64ConversionFrom xml:id=\"K_from_degC\" initialUnit=\"#NISTu23\" finalAddend=\"273.15\" exact=\"true\"/>"
+        }
+      ],
+      "expected": "5"
+    },
+    {
+      "kind": "definition",
+      "id": "def-degc-forward-inverse-exact",
+      "xml": "<Float64ConversionFrom xml:id=\"degC_from_K\" initialUnit=\"#UAA033\" finalAddend=\"273.15\" exact=\"true\"/>",
+      "document_units": {
+        "UAA033": "kelvin"
+      },
+      "exact": true,
+      "operations": [
+        {
+          "op": "forward",
+          "input": "0",
+          "expected": "273.15"
+        },
+        {
+          "op": "forward",
+          "input": "100",
+          "expected": "373.15"
+        },
+        {
+          "op": "inverse",
+          "input": "273.15",
+          "expected": "0"
+        },
+        {
+          "op": "inverse",
+          "input": "373.15",
+          "expected": "100"
+        }
+      ]
+    },
+    {
+      "kind": "definition",
+      "id": "def-degf-five-ninths-exact",
+      "xml": "<Float64ConversionFrom xml:id=\"degF_from_K\" initialUnit=\"#UAA033\" initialAddend=\"-273.15\" multiplicand=\"9\" divisor=\"5\" finalAddend=\"32\" exact=\"true\"/>",
+      "document_units": {
+        "UAA033": "kelvin"
+      },
+      "exact": true,
+      "operations": [
+        {
+          "op": "forward",
+          "input": "273.15",
+          "expected": "32"
+        },
+        {
+          "op": "forward",
+          "input": "373.15",
+          "expected": "212"
+        },
+        {
+          "op": "inverse",
+          "input": "212",
+          "expected": "373.15"
+        }
+      ]
+    },
+    {
+      "kind": "definition",
+      "id": "def-percent-to-one-exact",
+      "xml": "<Float64ConversionFrom xml:id=\"pct_from_one\" initialUnit=\"#one\" divisor=\"100\" exact=\"true\"/>",
+      "exact": true,
+      "operations": [
+        {
+          "op": "forward",
+          "input": "1",
+          "expected": "0.01"
+        },
+        {
+          "op": "inverse",
+          "input": "0.01",
+          "expected": "1"
+        }
+      ]
+    },
+    {
+      "kind": "definition",
+      "id": "def-non-exact-preserves-precision",
+      "xml": "<Float64ConversionFrom xml:id=\"ppd_from_deg\" initialUnit=\"#deg\" finalAddend=\"0.5729577951308232087679815481\"/>",
+      "exact": false,
+      "lexical": {
+        "final_addend": "0.5729577951308232087679815481"
+      },
+      "operations": []
+    },
+    {
+      "kind": "resolve",
+      "id": "resolve-document-local-fragment",
+      "xml": "<Float64ConversionFrom xml:id=\"d\" initialUnit=\"#UAA033\" finalAddend=\"273.15\"/>",
+      "document_units": {
+        "UAA033": "kelvin"
+      },
+      "resolves_to": "kelvin"
+    },
+    {
+      "kind": "resolve",
+      "id": "resolve-register-fragment-fallback",
+      "xml": "<Float64ConversionFrom xml:id=\"d\" initialUnit=\"#NISTu23\" finalAddend=\"273.15\"/>",
+      "resolves_to_identifier": "NISTu23"
+    },
+    {
+      "kind": "resolve",
+      "id": "resolve-reference-uri",
+      "xml": "<Float64ConversionFrom xml:id=\"d\" initialUnit=\"http://si-digital-framework.org/SI/units/degreeCelsius\" finalAddend=\"273.15\"/>",
+      "resolves_to_identifier": "NISTu23"
+    },
+    {
+      "kind": "error",
+      "id": "err-affine-definition-at-power",
+      "operation": "canonical",
+      "expression": "degF^2",
+      "definitions": [
+        {
+          "key": "degF",
+          "xml": "<Float64ConversionFrom xml:id=\"degF_from_K\" initialUnit=\"#NISTu5\" initialAddend=\"-273.15\" multiplicand=\"9\" divisor=\"5\" finalAddend=\"32\" exact=\"true\"/>"
+        }
+      ],
+      "error": "ConversionError",
+      "matches": "affine unit raised to power"
+    },
+    {
+      "kind": "error",
+      "id": "err-definition-disagrees-with-canonical",
+      "value": "20",
+      "unit_expression": "K",
+      "target": "degC",
+      "definitions": [
+        {
+          "key": "degC",
+          "xml": "<Float64ConversionFrom xml:id=\"bad_degC\" initialUnit=\"#NISTu5\" finalAddend=\"-273.16\" exact=\"true\"/>"
+        }
+      ],
+      "error": "ConversionError",
+      "matches": "disagrees with canonical data"
+    },
+    {
+      "kind": "error",
+      "id": "err-unresolvable-initial-unit",
+      "xml": "<Float64ConversionFrom xml:id=\"dangling\" initialUnit=\"#nowhere\"/>",
+      "document_units": {},
+      "error": "ConversionError",
+      "matches": "unresolvable initialUnit \"#nowhere\""
+    },
+    {
+      "kind": "error",
+      "id": "err-special-conversion-refused",
+      "xml": "<SpecialConversionFrom xml:id=\"sp_from_x\" initialUnit=\"#x\" conversionURL=\"https://example.com/convert\"/>",
+      "error": "ConversionError",
+      "matches": "SpecialConversionFrom .*not executable"
+    },
+    {
+      "kind": "error",
+      "id": "err-wsdl-conversion-refused",
+      "xml": "<WSDLConversionFrom xml:id=\"wsdl_from_x\" initialUnit=\"#x\" wsdlURL=\"https://example.com/convert?wsdl\"/>",
+      "error": "ConversionError",
+      "matches": "WSDLConversionFrom .*not executable"
+    },
+    {
+      "kind": "convert",
+      "id": "equiv-spectral-wavelength-to-frequency",
+      "value": "500",
+      "unit_expression": "nm",
+      "target": "THz",
+      "equivalence": "spectral",
+      "expected": "149896229/250000"
+    },
+    {
+      "kind": "convert",
+      "id": "equiv-spectral-wavelength-to-energy",
+      "value": "500",
+      "unit_expression": "nm",
+      "target": "J",
+      "equivalence": "spectral",
+      "expected": "19864458571489287/50000000000000000000000000000000000"
+    },
+    {
+      "kind": "convert",
+      "id": "equiv-spectral-wavelength-to-wavenumber",
+      "value": "500",
+      "unit_expression": "nm",
+      "target": "cm^-1",
+      "equivalence": "spectral",
+      "expected": "20000"
+    },
+    {
+      "kind": "convert",
+      "id": "equiv-spectral-energy-to-wavenumber",
+      "value": "1",
+      "unit_expression": "J",
+      "target": "cm^-1",
+      "equivalence": "spectral",
+      "expected": "1000000000000000000000000000000000000000/19864458571489287"
+    },
+    {
+      "kind": "convert",
+      "id": "equiv-spectral-wavenumber-to-frequency",
+      "value": "1",
+      "unit_expression": "cm^-1",
+      "target": "GHz",
+      "equivalence": "spectral",
+      "expected": "149896229/5000000"
+    },
+    {
+      "kind": "convert",
+      "id": "equiv-spectral-frequency-to-energy",
+      "value": "1",
+      "unit_expression": "GHz",
+      "target": "J",
+      "equivalence": "spectral",
+      "expected": "132521403/200000000000000000000000000000000"
+    },
+    {
+      "kind": "convert",
+      "id": "equiv-mass-to-energy",
+      "value": "1",
+      "unit_expression": "kg",
+      "target": "J",
+      "equivalence": "mass_energy",
+      "expected": "89875517873681764"
+    },
+    {
+      "kind": "convert",
+      "id": "equiv-energy-to-mass",
+      "value": "1",
+      "unit_expression": "J",
+      "target": "kg",
+      "equivalence": "mass_energy",
+      "expected": "1/89875517873681764"
+    },
+    {
+      "kind": "convert",
+      "id": "equiv-temperature-to-energy",
+      "value": "1",
+      "unit_expression": "K",
+      "target": "J",
+      "equivalence": "temperature_energy",
+      "expected": "1380649/100000000000000000000000000000"
+    },
+    {
+      "kind": "convert",
+      "id": "equiv-celsius-to-energy-through-offset",
+      "value": "20",
+      "unit_expression": "degC",
+      "target": "J",
+      "equivalence": "temperature_energy",
+      "expected": "8094745087/2000000000000000000000000000000"
+    },
+    {
+      "kind": "convert",
+      "id": "equiv-energy-to-temperature",
+      "value": "1",
+      "unit_expression": "J",
+      "target": "K",
+      "equivalence": "temperature_energy",
+      "expected": "100000000000000000000000000000/1380649"
+    },
+    {
+      "kind": "convert",
+      "id": "equiv-ignored-when-dimensions-match",
+      "value": "500",
+      "unit_expression": "nm",
+      "target": "nm",
+      "equivalence": "spectral",
+      "expected": "500"
+    },
+    {
+      "kind": "error",
+      "id": "err-equivalence-unrelated-pair",
+      "value": "1",
+      "unit_expression": "kg",
+      "target": "J",
+      "equivalence": "spectral",
+      "error": "ConversionError",
+      "matches": "spectral equivalence does not relate mass and energy"
+    },
+    {
+      "kind": "error",
+      "id": "err-equivalence-unclassifiable-dimension",
+      "value": "1",
+      "unit_expression": "m/s",
+      "target": "J",
+      "equivalence": "mass_energy",
+      "error": "ConversionError",
+      "matches": "equivalence cannot classify the dimensions"
+    },
+    {
+      "kind": "error",
+      "id": "err-equivalence-unknown-name",
+      "value": "1",
+      "unit_expression": "m",
+      "target": "s",
+      "equivalence": "thermal",
+      "error": "ConversionError",
+      "matches": "unknown equivalence .*thermal"
+    },
+    {
+      "kind": "error",
+      "id": "err-equivalence-refuses-difference",
+      "value": "25",
+      "unit_expression": "degC",
+      "other_value": "20",
+      "other_unit_expression": "degC",
+      "target": "J",
+      "equivalence": "temperature_energy",
+      "error": "ConversionError",
+      "matches": "applies to absolute quantities, not differences"
+    }
+  ]
+}

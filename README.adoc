@@ -61,29 +61,43 @@ and column is identical to generation 6.
 
 == corpora/conversions
 
-25 conversion vectors from unitsml-ruby#92 (`Conversions` execution,
-unitsml-ruby PRs #98/#99/#100), frozen from the unitsml-ruby
-implementation:
+Conversion vectors frozen from the unitsml-ruby implementation. There are
+two generations; the runtimes replay the newest generation present:
 
-* `expected-conversions.json` — five case kinds:
-  ** `convert` — a `Quantity#convert_to` hop (canonical path, or through
-     caller-supplied `definitions` given as UnitsML
-     `Float64ConversionFrom` XML with their lookup key), expected value
-     as an exact decimal string.
-  ** `difference` — the same for a difference of two quantities
-     (`20 degC − 15 degC → 5 K`): conversion must skip the affine
-     addends.
-  ** `definition` — `Conversion::Definition` execution: forward
-     `y = d + (b/c)(x + a)` and inverse `x = (c/b)(y − d) − a` in exact
-     rational arithmetic, the `exact` flag, and verbatim lexical decimal
-     preservation.
-  ** `resolve` — `initialUnit` resolution: document-local fragments
-     before the register, register fragments, and reference URIs.
-  ** `error` — typed refusals: affine definitions at power ≠ 1,
-     definition-vs-canonical disagreement, unresolvable `initialUnit`,
-     and `SpecialConversionFrom`/`WSDLConversionFrom`.
-* All numeric values are exact decimal strings; replays parse them as
-  Rationals and compare exactly.
+* generation 1 — `expected-conversions.json`: 25 conversion vectors from
+  unitsml-ruby#92 (`Conversions` execution, unitsml-ruby PRs
+  #98/#99/#100), frozen.
+* generation 2 — `v2/expected-conversions.json`: generation 1 unchanged,
+  plus 16 cross-dimension equivalency cases (unitsml-ruby#182,
+  unitsml-ts#51). A `convert` or `error` case may carry an `equivalence`
+  (`spectral`, `mass_energy`, `temperature_energy`), which the replay
+  passes to the conversion; an `error` case may also name
+  `other_value`/`other_unit_expression` to convert a difference first.
+
+The five case kinds:
+
+* `convert` — a `Quantity#convert_to` hop (canonical path, or through
+  caller-supplied `definitions` given as UnitsML
+  `Float64ConversionFrom` XML with their lookup key), expected value
+  as an exact decimal string. With `equivalence` it is a cross-dimension
+  conversion through the named relation.
+* `difference` — the same for a difference of two quantities
+  (`20 degC − 15 degC → 5 K`): conversion must skip the affine
+  addends.
+* `definition` — `Conversion::Definition` execution: forward
+  `y = d + (b/c)(x + a)` and inverse `x = (c/b)(y − d) − a` in exact
+  rational arithmetic, the `exact` flag, and verbatim lexical decimal
+  preservation.
+* `resolve` — `initialUnit` resolution: document-local fragments
+  before the register, register fragments, and reference URIs.
+* `error` — typed refusals: affine definitions at power ≠ 1,
+  definition-vs-canonical disagreement, unresolvable `initialUnit`,
+  `SpecialConversionFrom`/`WSDLConversionFrom`, and the equivalency
+  refusals (an unrelated dimension pair, an unclassifiable dimension, an
+  unknown equivalence name, a difference quantity).
+
+All numeric values are exact decimal (or `n/d`) strings; replays parse
+them as Rationals and compare exactly.
 
 == corpora/pma
 
