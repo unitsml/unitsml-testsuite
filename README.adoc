@@ -66,6 +66,12 @@ three rows recomputed for the corrected coulomb (A s) and ohm
 `unitsml(mOhm)` carries `NISTd20` (was `D_L2MT4I2`). Every other row and
 column is identical to generation 7.
 
+Generation 9 (`v9/`) derives from generation 8 with the `unitsml(mOhm)`
+XML kept in the generation 7 serialization (the `Prefix` element's
+`xmlns:xml` attribute, which the runtimes emit) and only its dimension
+recomputed: `NISTd20`, L2 M T-3 I-2. Every other row and column is
+identical to generation 8.
+
 == corpora/conversions
 
 Conversion vectors frozen from the unitsml-ruby implementation. There are
