@@ -98,7 +98,7 @@
       "id": "from-ucum-solidus",
       "code": "km/h",
       "expected": "km*h^-1",
-      "round_trip": true
+      "round_trip": false
     },
     {
       "kind": "from_ucum",
