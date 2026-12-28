@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "description": "UCUM interop vectors (unitsml/unitsdb#190), frozen from unitsml-ruby lib/unitsml/ucum.rb and confirmed identical by unitsml-ts src/ucum.ts. `to_ucum` rows compose the UCUM code of an expression; `from_ucum` rows read a code back into a formula (norm_text), and with `round_trip` the composed code must equal the input; `ucum_error` rows are typed refusals (UcumError) matched by `matches`. Replay: unitsml-ruby spec/unitsml/ucum_corpus_spec.rb (UCUM_CORPUS_DIR); unitsml-ts npm run replay:ucum.",
+  "cases": [
+    {
+      "kind": "to_ucum",
+      "id": "to-ucum-newton",
+      "expression": "kg*m/s^2",
+      "expected": "kg.m.s-2"
+    },
+    {
+      "kind": "to_ucum",
+      "id": "to-ucum-kilometre-per-hour",
+      "expression": "km/h",
+      "expected": "km.h-1"
+    },
+    {
+      "kind": "to_ucum",
+      "id": "to-ucum-parenthesised-product-flattens",
+      "expression": "(m/s)*kg",
+      "expected": "m.s-1.kg"
+    },
+    {
+      "kind": "to_ucum",
+      "id": "to-ucum-megahertz",
+      "expression": "MHz",
+      "expected": "MHz"
+    },
+    {
+      "kind": "to_ucum",
+      "id": "to-ucum-micrometre",
+      "expression": "um",
+      "expected": "um"
+    },
+    {
+      "kind": "to_ucum",
+      "id": "to-ucum-celsius-is-cel",
+      "expression": "degC",
+      "expected": "Cel"
+    },
+    {
+      "kind": "to_ucum",
+      "id": "to-ucum-degrees-kelvin-is-kelvin",
+      "expression": "degK",
+      "expected": "K"
+    },
+    {
+      "kind": "to_ucum",
+      "id": "to-ucum-square-metre",
+      "expression": "m^2",
+      "expected": "m2"
+    },
+    {
+      "kind": "to_ucum",
+      "id": "to-ucum-square-metre-per-second",
+      "expression": "m^2/s",
+      "expected": "m2.s-1"
+    },
+    {
+      "kind": "to_ucum",
+      "id": "to-ucum-electronvolt",
+      "expression": "eV",
+      "expected": "eV"
+    },
+    {
+      "kind": "to_ucum",
+      "id": "to-ucum-radian",
+      "expression": "rad",
+      "expected": "rad"
+    },
+    {
+      "kind": "to_ucum",
+      "id": "to-ucum-millinewton",
+      "expression": "mN",
+      "expected": "mN"
+    },
+    {
+      "kind": "to_ucum",
+      "id": "to-ucum-gram-per-cubic-centimetre",
+      "expression": "g/cm^3",
+      "expected": "g.cm-3"
+    },
+    {
+      "kind": "to_ucum",
+      "id": "to-ucum-hour",
+      "expression": "h",
+      "expected": "h"
+    },
+    {
+      "kind": "from_ucum",
+      "id": "from-ucum-newton",
+      "code": "kg.m.s-2",
+      "expected": "kg*m*s^-2",
+      "round_trip": true
+    },
+    {
+      "kind": "from_ucum",
+      "id": "from-ucum-solidus",
+      "code": "km/h",
+      "expected": "km*h^-1",
+      "round_trip": true
+    },
+    {
+      "kind": "from_ucum",
+      "id": "from-ucum-solidus-with-exponent",
+      "code": "kg.m/s2",
+      "expected": "kg*m*s^-2",
+      "round_trip": false
+    },
+    {
+      "kind": "from_ucum",
+      "id": "from-ucum-prefix-and-unit",
+      "code": "MHz",
+      "expected": "MHz",
+      "round_trip": true
+    },
+    {
+      "kind": "from_ucum",
+      "id": "from-ucum-cel-is-celsius",
+      "code": "Cel",
+      "expected": "degC",
+      "round_trip": true
+    },
+    {
+      "kind": "from_ucum",
+      "id": "from-ucum-bracketed-atom",
+      "code": "[degF]",
+      "expected": "degF",
+      "round_trip": true
+    },
+    {
+      "kind": "from_ucum",
+      "id": "from-ucum-exponent-after-atom",
+      "code": "m2",
+      "expected": "m^2",
+      "round_trip": true
+    },
+    {
+      "kind": "from_ucum",
+      "id": "from-ucum-exponent-after-bracketed-atom",
+      "code": "[degF]2",
+      "expected": "degF^2",
+      "round_trip": true
+    },
+    {
+      "kind": "from_ucum",
+      "id": "from-ucum-minute-is-not-milli-anything",
+      "code": "min",
+      "expected": "min",
+      "round_trip": true
+    },
+    {
+      "kind": "from_ucum",
+      "id": "from-ucum-candela-is-not-centi-day",
+      "code": "cd",
+      "expected": "cd",
+      "round_trip": true
+    },
+    {
+      "kind": "from_ucum",
+      "id": "from-ucum-deca-metre",
+      "code": "dam",
+      "expected": "dam",
+      "round_trip": true
+    },
+    {
+      "kind": "ucum_error",
+      "id": "err-ucum-to-root",
+      "direction": "to",
+      "expression": "sqrt(Hz)",
+      "error": "UcumError",
+      "matches": "Cannot express Sqrt"
+    },
+    {
+      "kind": "ucum_error",
+      "id": "err-ucum-to-fractional-power",
+      "direction": "to",
+      "expression": "m^(1/2)",
+      "error": "UcumError",
+      "matches": "exponents are integers"
+    },
+    {
+      "kind": "ucum_error",
+      "id": "err-ucum-to-unit-without-code",
+      "direction": "to",
+      "expression": "rem",
+      "error": "UcumError",
+      "matches": "No UCUM code for the unit \"rem\""
+    },
+    {
+      "kind": "ucum_error",
+      "id": "err-ucum-from-unknown-unit",
+      "direction": "from",
+      "code": "bogus",
+      "error": "UcumError",
+      "matches": "Unknown UCUM unit \"bogus\""
+    },
+    {
+      "kind": "ucum_error",
+      "id": "err-ucum-from-numeric-factor",
+      "direction": "from",
+      "code": "10*3.m",
+      "error": "UcumError",
+      "matches": "Unknown UCUM unit \"10\\*\""
+    },
+    {
+      "kind": "ucum_error",
+      "id": "err-ucum-from-unterminated-atom",
+      "direction": "from",
+      "code": "[degF",
+      "error": "UcumError",
+      "matches": "Unterminated UCUM atom"
+    },
+    {
+      "kind": "ucum_error",
+      "id": "err-ucum-from-empty-code",
+      "direction": "from",
+      "code": "",
+      "error": "UcumError",
+      "matches": "Empty UCUM code"
+    }
+  ]
+}
