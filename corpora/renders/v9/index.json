@@ -1,0 +1,16 @@
+{
+ "schema": "unitsml-testsuite-renders-index/2",
+ "issue": "https://github.com/unitsml/unitsml-ts/issues/2",
+ "producer": {
+  "derivation": "v8 with the unitsml(mOhm) XML kept in the generation 7 serialization (the Prefix xmlns:xml attribute) and only its dimension recomputed (NISTd20, L2 M T-3 I-2)",
+  "base": "corpora/renders/v8/expected-renders.json"
+ },
+ "counts": {
+  "cases": 93,
+  "render": 91,
+  "ruby_error": 2
+ },
+ "files": {
+  "expected-renders.json": "sha256:c4f083c43eb5daddc1b14330c4a36594183d3c0749eeed3d8837225e9ce81318"
+ }
+}
