@@ -99,6 +99,31 @@ The five case kinds:
 All numeric values are exact decimal (or `n/d`) strings; replays parse
 them as Rationals and compare exactly.
 
+== corpora/ucum
+
+32 UCUM interop vectors (unitsml/unitsdb#190), frozen from the unitsml-ruby
+implementation (`Unitsml.to_ucum` / `Unitsml.from_ucum`) and confirmed
+identical by unitsml-ts (`toUcum` / `fromUcum`). The codes come from the
+`ucum` identifiers on the UnitsDB units and prefixes, with the informative
+`ucum:…:code:<CODE>` reference standing in until a record carries the
+identifier:
+
+* `expected-ucum.json` — three case kinds:
+  ** `to_ucum` — the UCUM code of an expression (`kg*m/s^2` → `kg.m.s-2`):
+     a product of unit powers, prefix code before unit code, the unit's own
+     UCUM code behind a UnitsML symbol (`degC` → `Cel`, `degK` → `K`).
+  ** `from_ucum` — the `norm_text` of the formula a code reads back into
+     (`Cel` → `degC`, `[degF]2` → `degF^2`); with `round_trip` the composed
+     code must equal the input (a solidus is read, but the composed form is
+     the canonical product: `kg.m/s2` → `kg.m.s-2`).
+  ** `ucum_error` — typed refusals, matched by `matches`: a root, a
+     fractional power, a unit without a code; an unknown unit, a numeric
+     factor, an unterminated bracketed atom, an empty code.
+
+The runtimes replay it as `UCUM_CORPUS_DIR=… bundle exec rspec
+spec/unitsml/ucum_corpus_spec.rb` (unitsml-ruby) and
+`UCUM_CORPUS_DIR=… npm run replay:ucum` (unitsml-ts).
+
 == corpora/pma
 
 98 parse vectors for pma (dialect P, "plurimath ascii", specified by
