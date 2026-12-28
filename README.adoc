@@ -59,6 +59,13 @@ mirroring the MathML operator, instead of joining every unit with `/`.
 49 of the 91 `render` rows change their `latex` string; every other row
 and column is identical to generation 6.
 
+Generation 8 (`v8/`) derives from generation 7 with the XML dimension of
+three rows recomputed for the corrected coulomb (A s) and ohm
+(m2 kg s-3 A-2) dimension chains of unitsdb v2.2.9 (unitsml/unitsdb#191):
+`unitsml(A*C^3)` and `unitsml(A/C^-3)` carry `D_T3I4` (was `D_M3I4`) and
+`unitsml(mOhm)` carries `NISTd20` (was `D_L2MT4I2`). Every other row and
+column is identical to generation 7.
+
 == corpora/conversions
 
 Conversion vectors frozen from the unitsml-ruby implementation. There are

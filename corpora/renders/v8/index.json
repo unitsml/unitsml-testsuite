@@ -1,0 +1,16 @@
+{
+ "schema": "unitsml-testsuite-renders-index/2",
+ "issue": "https://github.com/unitsml/unitsml-ts/issues/2",
+ "producer": {
+  "derivation": "v7 with the XML dimension of unitsml(A*C^3), unitsml(A/C^-3) (D_T3I4) and unitsml(mOhm) (NISTd20) recomputed for the corrected coulomb and ohm dimension chains of unitsdb v2.2.9 (unitsml/unitsdb#191)",
+  "base": "corpora/renders/v7/expected-renders.json"
+ },
+ "counts": {
+  "cases": 93,
+  "render": 91,
+  "ruby_error": 2
+ },
+ "files": {
+  "expected-renders.json": "sha256:4364419da874714f0efc82fad6a591137026a306137e6835f10017921a4e7465"
+ }
+}
