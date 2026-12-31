@@ -16,6 +16,11 @@ conversion corpora replayed by every unitsml runtime (Ruby, TypeScript).
 * XML comparison is **semantic** — entities decoded, whitespace between
   tags collapsed, attribute quoting unified — mirroring the upstream
   conv specs' `be_xml_equivalent_to` contract.
+* From generation 10 on, a row may be frozen as `refusal`: a typed
+  unitsml refusal (`Unitsml::Errors::*`) whose `error_class` is frozen
+  and asserted by the replay — the parameter and option forms the token
+  tables cannot refuse (e.g. a compound prefix built directly, or a
+  half-high-dot `number_mult_sign`). `ruby_error` rows stay skipped.
 
 Generation 2 (`v2/`, unitsml-ts#2) freezes the remaining renders for the
 same 89 inputs, captured at **unitsml-ruby 8638625** (0.6.14) by
@@ -71,6 +76,30 @@ XML kept in the generation 7 serialization (the `Prefix` element's
 `xmlns:xml` attribute, which the runtimes emit) and only its dimension
 recomputed: `NISTd20`, L2 M T-3 I-2. Every other row and column is
 identical to generation 8.
+
+Generation 10 (`v10/`) adds the prefix-attachment vectors of plurimath#644
+slice 2 (the SI Brochure prefix rules): a prefix attached without a
+separator, the prefix+unit group raised to a power as one symbol (`km^2`,
+`dam`), the kilogram special case (prefixes on the gram: `mg`, `ug`), and
+the typed refusals of a compound prefix or a prefix on the symbol 1
+(`ukg`, `kkg`, `mkg`, `kkm`, `Mkm`, `mdB`, `k1`, `k`). Every generation 9
+row is carried over byte-identically.
+
+Generation 11 (`v11/`) adds the unit-symbol typography vectors of
+plurimath#644 slice 3: a repeated solidus rendered as signed exponents
+(`m/s/kg`, `(m/s)/kg`, `m//s//kg`), a product (`m*s`), and the typed
+refusals of the forbidden abbreviations and spellings (`sec`, `sq. mm`,
+`cc`, `mps`, `meters`, `m.`).
+
+Generation 12 (`v12/`) adds the composition-sign vectors of plurimath#644
+slice 4: scientific-notation values with the concise uncertainty
+(`1.674927471(21)e-27`, `0.000000021e-27`, `1.5e2`), rhoella's
+`number_mult_sign: ×` constraint, and the refusal of the half-high dot.
+
+Generation 13 (`v13/`) adds the quantity-calculus vectors of plurimath#644
+slice 5: ratio headings (`λ/nm`, `p/kPa`, `v/(m/s^-2)`) and the
+`Q = {Q}[Q]` equations (`t = 30.2 °C`, `p = 48 kPa`, `φ = 30º`), plus the
+refusal of an empty quantity symbol.
 
 == corpora/conversions
 
@@ -194,6 +223,9 @@ A conforming runtime parses each input (`Unitsml.parse` semantics, the
 * `norm_text` equality,
 * AsciiMath render equality,
 * semantic XML equality of the UnitsML document.
+
+A `refusal` row instead asserts that parsing or rendering the input
+raises the frozen `error_class`.
 
 `unitsml-ruby` replays via `CORPUS_DIR=… bundle exec rspec
 spec/unitsml/render_corpus_spec.rb`; `unitsml-ts` via
