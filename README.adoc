@@ -215,6 +215,51 @@ evaluator path) are listed as `missing evidence` in `index.json`. They
 are not inferred. `python scripts/check_feature_corpus.py` checks the
 seals, counts, verbatim archive agreement and refusal typing.
 
+== corpora/plurimath-integration
+
+The UnitsML <-> Plurimath integration contract, frozen from the released
+gems (see `manifest.json` for the producer versions: plurimath 0.12.50,
+unitsml 0.6.31, unitsdb 2.2.29, mml 2.4.25, omml 0.2.21 in the first
+capture). `cases.json` contains engine-neutral rows with stable ids,
+notation + input text, options and expected output strings:
+
+* `kind: parse_render` (27 rows) covers bare units, prefixes, solidus and
+  fenced expressions, affine/compatibility/plane-angle units, prefix-only
+  and dimension formulas, `name:`/`symbol:`/`value:`/`quantity:`/
+  `multiplier:` extras, the NIST SP 811 units added in UnitsDB v2.2.13,
+  and documented render options (`xml: true/false`, `:space` and `/`
+  multipliers). Each row freezes:
+  * `expected.unitsml_xml` — `Unitsml.parse(text).to_xml`;
+  * `expected.plurimath.writers` — `latex`, `asciimath`, `unicodemath`,
+    `html`, `mathml`, `omml` from `Plurimath::Math.parse(text, :unitsml)`
+    with the row's `options`;
+  * `expected.plurimath.mathml_with_unitsml_xml` —
+    `to_mathml(unitsml: { xml: true })`;
+  * `expected.mathml_roundtrip.writers` — UnitsML MathML XML parsed back
+    as Plurimath `:mathml` and rendered through the same writers.
+* `kind: error` (3 rows) pins the typed errors: unreadable UnitsML input
+  through the `:unitsml` and embedded AsciiMath call raises
+  `Plurimath::Math::UnitsmlParseError` (a `Plurimath::Math::ParseError`,
+  with `Unitsml::Errors::ParseError` underneath), and calling
+  `Unitsml::Formula#to_plurimath` without Plurimath raises
+  `Unitsml::Errors::PlurimathLoadError`.
+* `kind: ractor` (1 row) verifies the same outputs on the main Ractor
+  after `Unitsml.warm_for_ractors!(plurimath: true)` and in a worker
+  Ractor.
+
+`options` are render options; a JSON object with the single key `symbol`
+encodes a Ruby Symbol (`multiplier: :space`/`:nospace`). `openmath` and
+`content_mathml` are recorded in `unavailable_writers` because a Unitsml
+node raises `Plurimath::Openmath::UnsupportedError` for them at capture;
+the writers are included whenever an engine supports them.
+
+The producer is
+`corpora/plurimath-integration/v1/archive/capture-plurimath-integration.rb`;
+run it twice under the pinned bundle (`run-a.json`, `run-b.json`, byte
+equal) and run `python -I scripts/plurimath_integration.py build`, then
+`python -I scripts/plurimath_integration.py check` re-verifies the seals,
+manifest, stable ids and row schemas and is part of the validate CI job.
+
 == Replay contract
 
 A conforming runtime parses each input (`Unitsml.parse` semantics, the

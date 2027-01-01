@@ -1,0 +1,80 @@
+{
+  "schema": "unitsml-plurimath-integration-manifest/v1",
+  "corpus_schema": "unitsml-plurimath-integration/v1",
+  "frozen": "2027-01-01",
+  "producer": {
+    "ruby": "4.0.7",
+    "platform": "arm64-darwin23",
+    "gems": {
+      "plurimath": "0.12.50",
+      "unitsml": "0.6.31",
+      "unitsdb": "2.2.29",
+      "mml": "2.4.25",
+      "omml": "0.2.21"
+    }
+  },
+  "writers": [
+    "asciimath",
+    "latex",
+    "unicodemath",
+    "html",
+    "mathml",
+    "omml"
+  ],
+  "unavailable_writers": {
+    "openmath": "Plurimath::Openmath::UnsupportedError",
+    "content_mathml": "Plurimath::Openmath::UnsupportedError"
+  },
+  "counts": {
+    "parse_render": 27,
+    "ractor": 1,
+    "error": 3
+  },
+  "row_ids": [
+    "basic-m",
+    "compound-kg-m-s-2",
+    "prefix-um",
+    "solidus-km-h",
+    "fenced-mol-m2-s",
+    "affine-degc",
+    "compat-degk",
+    "plane-angle-deg",
+    "explicit-parens-mm-s-neg2",
+    "regression-issue-343",
+    "prefix-only-k",
+    "dimension-dim-l",
+    "extra-name-um",
+    "extra-symbol-cd-sr-m-neg2",
+    "extra-value-degc",
+    "extra-quantity-name-symbol-force",
+    "extra-multiplier-solidus-km-h",
+    "nist-faraday",
+    "nist-rpm",
+    "nist-ksi",
+    "nist-ohm-centimeter",
+    "nist-perm-inch-0c",
+    "options-xml-true-kg-m-s-2",
+    "options-xml-true-faraday",
+    "options-xml-false-degc-value",
+    "options-multiplier-space-kg-m-s-2",
+    "options-multiplier-solidus-km-h",
+    "ractor-compound-kg-m-s-2",
+    "error-unreadable-unitsml",
+    "error-unreadable-asciimath-unitsml",
+    "error-missing-plurimath"
+  ],
+  "files": {
+    "cases.json": "sha256:c5f50773d35ac968aac938cb4fdf519de1aa0bec469e991d791a82e861ce3c96"
+  },
+  "archive": {
+    "archive/run-a.json": "sha256:c5f50773d35ac968aac938cb4fdf519de1aa0bec469e991d791a82e861ce3c96",
+    "archive/run-b.json": "sha256:c5f50773d35ac968aac938cb4fdf519de1aa0bec469e991d791a82e861ce3c96"
+  },
+  "notes": [
+    "Input text uses the unitsml notation (Plurimath::Math.parse(text, :unitsml)) unless a case's input.notation says otherwise.",
+    "options are passed as render options to the Plurimath writers; a JSON object with the single key 'symbol' encodes a Ruby Symbol (multiplier space/nospace).",
+    "expected.unitsml_xml is Unitsml::Formula#to_xml; expected.plurimath.* is Plurimath::Math.parse(text, :unitsml) with the case options; mathml_with_unitsml_xml always uses to_mathml(unitsml: { xml: true }); expected.mathml_roundtrip.* reparses Unitsml::Formula#to_mathml as Plurimath :mathml before rendering.",
+    "kind=ractor was verified in the main Ractor after Unitsml.warm_for_ractors!(plurimath: true) and in a worker Ractor; replays must check both against expected.",
+    "openmath and content_mathml are recorded in unavailable_writers because the unitsml node raises Plurimath::Openmath::UnsupportedError for them at capture; openmath/content_mathml writers are included when available."
+  ]
+}
