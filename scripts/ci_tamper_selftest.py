@@ -23,6 +23,7 @@ CHECKS = [
     (["scripts/unitsdb_schema_roundtrip.py", "check"], "corpora/features/unitsdb-schema-roundtrip/v1/vectors.json"),
     (["scripts/ruby_explicit_kind_power.py", "check"], "corpora/features/ruby-explicit-kind-power/v1/vectors.json"),
     (["scripts/renders.py", "check"], "corpora/renders/v2/expected-renders.json"),
+    (["scripts/plurimath_integration.py", "check"], "corpora/plurimath-integration/v1/cases.json"),
 ]
 
 
